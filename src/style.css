@@ -1,0 +1,92 @@
+:root {
+  --primary: #4a7c8a;
+  --primary-dark: #3a6270;
+  --bg: #fafafa;
+  --card-bg: #ffffff;
+  --text: #333333;
+  --text-light: #666666;
+  --border: #e0e0e0;
+  --radius: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+#app { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+
+header { text-align: center; margin-bottom: 40px; }
+header h1 { font-size: 1.8rem; font-weight: 700; }
+header p { color: var(--text-light); margin-top: 5px; }
+
+.tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 30px; }
+.tab {
+  padding: 10px 24px; cursor: pointer; border: none; background: none;
+  font-size: 0.95rem; color: var(--text-light);
+  border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--primary-dark); border-bottom-color: var(--primary-dark); font-weight: 600; }
+
+.card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
+}
+.card h2 { font-size: 1.1rem; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group.full-width { grid-column: 1 / -1; }
+
+label { font-size: 0.85rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; }
+
+input, select, textarea {
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 0.95rem; font-family: inherit; transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-dark); }
+textarea { resize: vertical; min-height: 60px; }
+input[type="color"] { height: 42px; padding: 4px; cursor: pointer; }
+
+.btn { padding: 12px 28px; border: none; border-radius: var(--radius); font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-primary { background: var(--primary-dark); color: white; }
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-secondary { background: var(--border); color: var(--text); }
+.btn-secondary:hover { background: #d0d0d0; }
+.btn-danger { background: #e74c3c; color: white; }
+.btn-danger:hover { background: #c0392b; }
+.btn-sm { padding: 6px 14px; font-size: 0.85rem; }
+
+.actions { display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end; }
+
+.property-list { display: flex; flex-direction: column; gap: 10px; }
+.property-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius);
+  cursor: pointer; transition: all 0.2s;
+}
+.property-item:hover { border-color: var(--primary-dark); background: #f0f6f7; }
+.property-item.selected { border-color: var(--primary-dark); background: #f0f6f7; box-shadow: 0 0 0 1px var(--primary-dark); }
+.property-item .info { display: flex; align-items: center; gap: 12px; }
+.property-item .label { font-weight: 600; }
+.property-item .details { font-size: 0.85rem; color: var(--text-light); }
+.property-item .item-actions { display: flex; gap: 6px; }
+
+.generate-section { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.generate-section .form-group { flex: 1; min-width: 150px; }
+.generate-section .btn { height: 42px; white-space: nowrap; }
+
+.signature-preview { max-width: 150px; max-height: 80px; border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; background: white; }
+.signature-placeholder { color: var(--text-light); font-size: 0.85rem; font-style: italic; }
+
+.hidden { display: none; }
+
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .generate-section { flex-direction: column; align-items: stretch; }
+}
